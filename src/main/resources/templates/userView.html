@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car License - User List</title>
+<div th:replace="~{fragments/link :: links}"></div>
+<style>
+.profile-image {
+            width: 100%;
+            max-width: 220px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid #d4e5ff;
+        }
+
+        .nrc-image {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            background: #f2f7ff;
+            border: 1px solid #d5e4fb;
+            border-radius: 10px;
+            padding: 8px;
+        }
+
+        .car-image {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #d5e4fb;
+        }
+
+        .image-title {
+            background: #e8f2ff;
+            padding: 10px;
+            font-weight: bold;
+            border-radius: 8px 8px 0 0;
+            color: #10417e;
+        }
+
+        .image-box {
+            border: 1px solid #d7e6fc;
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .badge-active {
+            background: #12a66a;
+            color: white;
+            padding: 7px 15px;
+            border-radius: 20px;
+        }
+
+        .badge-expired {
+            background: #dc3545;
+            color: white;
+            padding: 7px 15px;
+            border-radius: 20px;
+        }
+
+        .badge-other {
+            background: #64748b;
+            color: white;
+            padding: 7px 15px;
+            border-radius: 20px;
+        }
+
+        .license-table th {
+            background: #eaf2ff;
+            color: #153c73;
+        }
+
+        .license-table td,
+        .license-table th {
+            vertical-align: middle;
+        }
+
+        .footer {
+            padding: 18px;
+            background: #e5efff;
+            color: #123d79;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                min-height: auto;
+            }
+
+            .main-content {
+                padding: 15px;
+            }
+
+            .profile-image {
+                max-width: 100%;
+                height: 220px;
+                margin-bottom: 20px;
+            }
+
+            .nrc-image {
+                height: 180px;
+            }
+
+            .car-image {
+                height: 220px;
+            }
+        }
+</style>
+</head>
+<body>
+
+	<!-- Top Navbar Header -->
+	<div th:replace="~{header/topheader :: header}"></div>
+
+	<div class="wrapper">
+
+		<!-- Sidebar Navigation -->
+		<div th:replace="~{header/sidebar :: sidebar}"></div>
+
+		<!-- Main Content Section -->
+		<main class="main-content">
+
+			<!-- Dashboard Subheader -->
+			<div
+				class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between mb-4">
+				<div class="d-flex align-items-center mb-2 mb-sm-0">
+					<div
+						class="bg-danger text-white rounded-circle p-2 me-3 d-flex align-items-center justify-content-center"
+						style="width: 42px; height: 42px;">
+						<i class="fa-solid fa-gauge-high fs-5"></i>
+					</div>
+					<div>
+						<h2 class="h5 fw-bold text-slate-800 mb-0">Dashboard</h2>
+						<span class="text-muted" style="font-size: 0.8rem;">Welcome
+							back, Admin! Here's an overview of your system.</span>
+					</div>
+				</div>
+				<div class="text-muted text-sm-end" style="font-size: 0.8rem;">
+					<i class="fa-regular fa-calendar me-1"></i> <span id="liveDate">Tuesday,
+						7 October 2025</span> <span class="mx-1">|</span> <i
+						class="fa-regular fa-clock me-1"></i> <span id="liveTime">10:24
+						AM</span>
+				</div>
+			</div>
+
+			<!-- view -->
+			  <!-- ================= OWNER INFORMATION ================= -->
+
+            <div class="section-card">
+
+                <div class="section-header">
+                    <i class="bi bi-person-fill"></i>
+                    Owner Information
+                </div>
+
+                <div class="section-body">
+
+                    <div class="row align-items-center">
+
+                        <!-- Owner Profile Image -->
+                        <div class="col-md-3 text-center">
+
+                            <!-- Owner Entity မှာ Profile Image မရှိသေးလို့
+                                 default image အသုံးပြုထားသည် -->
+
+                            <img th:src="@{/images/default-user.png}"
+                                 class="profile-image"
+                                 alt="Owner Profile">
+
+                        </div>
+
+                        <!-- Owner Data -->
+                        <div class="col-md-9">
+
+                            <div class="row mb-3">
+
+                                <div class="col-md-3 info-label">
+                                    Owner ID
+                                </div>
+
+                                <div class="col-md-9 info-value"
+                                     th:text="${owner.id}">
+                                </div>
+
+                            </div>
+
+                            <div class="row mb-3">
+
+                                <div class="col-md-3 info-label">
+                                    Owner Type
+                                </div>
+
+                                <div class="col-md-9 info-value"
+                                     th:text="${owner.ownertype}">
+                                </div>
+
+                            </div>
+
+                            <div class="row mb-3">
+
+                                <div class="col-md-3 info-label">
+                                    Full Name
+                                </div>
+
+                                <div class="col-md-9 info-value"
+                                     th:text="${owner.fullName}">
+                                </div>
+
+                            </div>
+
+                            <div class="row mb-3">
+
+                                <div class="col-md-3 info-label">
+                                    Gender
+                                </div>
+
+                                <div class="col-md-9 info-value"
+                                     th:text="${owner.gender}">
+                                </div>
+
+                            </div>
+
+                            <div class="row mb-3">
+
+                                <div class="col-md-3 info-label">
+                                    Phone
+                                </div>
+
+                                <div class="col-md-9 info-value"
+                                     th:text="${owner.phone}">
+                                </div>
+
+                            </div>
+
+                            <div class="row mb-3">
+
+                                <div class="col-md-3 info-label">
+                                    Email
+                                </div>
+
+                                <div class="col-md-9 info-value"
+                                     th:text="${owner.email}">
+                                </div>
+
+                            </div>
+
+                            <div class="row mb-3">
+
+                                <div class="col-md-3 info-label">
+                                    Township
+                                </div>
+
+                                <div class="col-md-9 info-value"
+                                     th:text="${owner.township.name}">
+                                </div>
+
+                            </div>
+
+                            <div class="row">
+
+                                <div class="col-md-3 info-label">
+                                    Full Address
+                                </div>
+
+                                <div class="col-md-9 info-value"
+                                     th:text="${owner.fulladdress}">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= NRC DETAILS ================= -->
+
+            <div class="section-card">
+
+                <div class="section-header">
+                    <i class="bi bi-card-heading"></i>
+                    NRC Details
+                </div>
+
+                <div class="section-body">
+
+                    <div class="row">
+
+                        <!-- NRC Front -->
+                        <div class="col-lg-4 mb-3">
+
+                            <div class="image-box">
+
+                                <div class="image-title">
+                                    <i class="bi bi-image"></i>
+                                    NRC Front Image
+                                </div>
+
+                                <div class="p-2">
+
+                                    <img th:if="${owner.nrcFrontImage != null
+                                                  and !owner.nrcFrontImage.isEmpty()}"
+                                         th:src="@{/uploads/nrc/{image}
+                                                  (image=${owner.nrcFrontImage})}"
+                                         class="nrc-image"
+                                         alt="NRC Front">
+
+                                    <div th:if="${owner.nrcFrontImage == null
+                                                  or owner.nrcFrontImage.isEmpty()}"
+                                         class="text-center text-muted p-5">
+                                        NRC Front Image Not Available
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- NRC Back -->
+                        <div class="col-lg-4 mb-3">
+
+                            <div class="image-box">
+
+                                <div class="image-title">
+                                    <i class="bi bi-image"></i>
+                                    NRC Back Image
+                                </div>
+
+                                <div class="p-2">
+
+                                    <img th:if="${owner.nrcBackImage != null
+                                                  and !owner.nrcBackImage.isEmpty()}"
+                                         th:src="@{/uploads/nrc/{image}
+                                                  (image=${owner.nrcBackImage})}"
+                                         class="nrc-image"
+                                         alt="NRC Back">
+
+                                    <div th:if="${owner.nrcBackImage == null
+                                                  or owner.nrcBackImage.isEmpty()}"
+                                         class="text-center text-muted p-5">
+                                        NRC Back Image Not Available
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- NRC Information -->
+                        <div class="col-lg-4">
+
+                            <h5 class="text-primary mb-3">
+                                NRC Information
+                            </h5>
+
+                            <div class="row mb-3">
+
+                                <div class="col-5 info-label">
+                                    NRC Number
+                                </div>
+
+                                <div class="col-7 info-value"
+                                     th:text="${owner.nrc}">
+                                </div>
+
+                            </div>
+
+                            <div class="row mb-3">
+
+                                <div class="col-5 info-label">
+                                    Full Name
+                                </div>
+
+                                <div class="col-7 info-value"
+                                     th:text="${owner.fullName}">
+                                </div>
+
+                            </div>
+
+                            <div class="row mb-3">
+
+                                <div class="col-5 info-label">
+                                    Gender
+                                </div>
+
+                                <div class="col-7 info-value"
+                                     th:text="${owner.gender}">
+                                </div>
+
+                            </div>
+
+                            <div class="row mb-3">
+
+                                <div class="col-5 info-label">
+                                    Phone
+                                </div>
+
+                                <div class="col-7 info-value"
+                                     th:text="${owner.phone}">
+                                </div>
+
+                            </div>
+
+                            <div class="row mb-3">
+
+                                <div class="col-5 info-label">
+                                    Email
+                                </div>
+
+                                <div class="col-7 info-value"
+                                     th:text="${owner.email}">
+                                </div>
+
+                            </div>
+
+                            <div class="row mb-3">
+
+                                <div class="col-5 info-label">
+                                    Township
+                                </div>
+
+                                <div class="col-7 info-value"
+                                     th:text="${owner.township.name}">
+                                </div>
+
+                            </div>
+
+                            <div class="row">
+
+                                <div class="col-5 info-label">
+                                    Address
+                                </div>
+
+                                <div class="col-7 info-value"
+                                     th:text="${owner.fulladdress}">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= CAR DETAILS ================= -->
+
+            <div class="section-card">
+
+                <div class="section-header">
+                    <i class="bi bi-car-front-fill"></i>
+                    Car Details
+                </div>
+
+                <div class="section-body">
+
+                    <!-- Owner Cars -->
+                    <div th:if="${owner.cars != null
+                                  and !owner.cars.isEmpty()}">
+
+                        <div th:each="car, carStat : ${owner.cars}"
+                             class="border rounded-3 p-3 mb-4">
+
+                            <h5 class="text-primary mb-3">
+                                Car
+                                <span th:text="${carStat.count}"></span>
+                            </h5>
+
+                            <div class="row">
+
+                                <!-- Car Image -->
+                                <div class="col-lg-4 mb-3">
+
+                                    <img th:if="${car.carimage != null
+                                                  and !car.carimage.isEmpty()}"
+                                         th:src="@{/uploads/car-images/{image}
+                                                  (image=${car.carimage})}"
+                                         class="car-image"
+                                         alt="Car Image">
+
+                                    <div th:if="${car.carimage == null
+                                                  or car.carimage.isEmpty()}"
+                                         class="text-center text-muted
+                                                border rounded p-5">
+                                        Car Image Not Available
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Car Information -->
+                                <div class="col-lg-4">
+
+                                    <div class="row mb-3">
+
+                                        <div class="col-5 info-label">
+                                            Plate Number
+                                        </div>
+
+                                        <div class="col-7 info-value"
+                                             th:text="${car.platenum}">
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row mb-3">
+
+                                        <div class="col-5 info-label">
+                                            Vehicle
+                                        </div>
+
+                                        <div class="col-7 info-value"
+                                             th:text="${car.vehicle}">
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row mb-3">
+
+                                        <div class="col-5 info-label">
+                                            Brand
+                                        </div>
+
+                                        <div class="col-7 info-value"
+                                             th:text="${car.carbrand}">
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row mb-3">
+
+                                        <div class="col-5 info-label">
+                                            Model
+                                        </div>
+
+                                        <div class="col-7 info-value"
+                                             th:text="${car.carmodel}">
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row mb-3">
+
+                                        <div class="col-5 info-label">
+                                            Fuel Type
+                                        </div>
+
+                                        <div class="col-7 info-value"
+                                             th:text="${car.fuelType}">
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row mb-3">
+
+                                        <div class="col-5 info-label">
+                                            Manufacture Year
+                                        </div>
+
+                                        <div class="col-7 info-value"
+                                             th:text="${car.manafactureyear}">
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row mb-3">
+
+                                        <div class="col-5 info-label">
+                                            Car Color
+                                        </div>
+
+                                        <div class="col-7 info-value"
+                                             th:text="${car.carcolor}">
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row mb-3">
+
+                                        <div class="col-5 info-label">
+                                            Chassis Number
+                                        </div>
+
+                                        <div class="col-7 info-value"
+                                             th:text="${car.chassisnum}">
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row">
+
+                                        <div class="col-5 info-label">
+                                            Engine Number
+                                        </div>
+
+                                        <div class="col-7 info-value"
+                                             th:text="${car.enginenum}">
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- License Information -->
+                                <div class="col-lg-4">
+
+                                    <div class="image-title mb-2">
+                                        <i class="bi bi-card-checklist"></i>
+                                        Car License Information
+                                    </div>
+
+                                    <div th:if="${car.license != null
+                                                  and !car.license.isEmpty()}">
+
+                                        <div th:each="license : ${car.license}"
+                                             class="border rounded p-3 mb-3">
+
+                                            <div class="row mb-3">
+
+                                                <div class="col-5 info-label">
+                                                    License Number
+                                                </div>
+
+                                                <div class="col-7 info-value"
+                                                     th:text="${license.licensenum}">
+                                                </div>
+
+                                            </div>
+
+                                            <div class="row mb-3">
+
+                                                <div class="col-5 info-label">
+                                                    Status
+                                                </div>
+
+                                                <div class="col-7">
+
+                                                    <span th:if="${license.status.name() == 'ACTIVE'}"
+                                                          class="badge-active"
+                                                          th:text="${license.status}">
+                                                    </span>
+
+                                                    <span th:unless="${license.status.name() == 'ACTIVE'}"
+                                                          class="badge-other"
+                                                          th:text="${license.status}">
+                                                    </span>
+
+                                                </div>
+
+                                            </div>
+
+                                            <div class="row mb-3">
+
+                                                <div class="col-5 info-label">
+                                                    Issue Date
+                                                </div>
+
+                                                <div class="col-7 info-value"
+                                                     th:text="${license.issueDate}">
+                                                </div>
+
+                                            </div>
+
+                                            <div class="row mb-3">
+
+                                                <div class="col-5 info-label">
+                                                    Expiry Date
+                                                </div>
+
+                                                <div class="col-7 info-value"
+                                                     th:text="${license.expiryDate}">
+                                                </div>
+
+                                            </div>
+
+                                            <div class="row">
+
+                                                <div class="col-5 info-label">
+                                                    Remarks
+                                                </div>
+
+                                                <div class="col-7 info-value"
+                                                     th:text="${license.remarks}">
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div th:if="${car.license == null
+                                                  or car.license.isEmpty()}"
+                                         class="alert alert-warning">
+                                        No License Found
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- No Cars -->
+                    <div th:if="${owner.cars == null
+                                  or owner.cars.isEmpty()}"
+                         class="alert alert-info text-center">
+
+                        This Owner Has No Registered Cars.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Footer -->
+            <div class="footer d-flex justify-content-between
+                        flex-wrap">
+
+                <span>
+                    © 2026 Car License Management System.
+                </span>
+
+                <span>
+                    Drive Safe - Get Licensed
+                </span>
+
+            </div>
+
+			<!-- view end -->
+		</main>
+	</div>
+
+</body>
+</html>
